@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Помічник Дивлюсь: встановлення</title>
+<style>
+:root{--bg:#0a0e1a;--card:#141b30;--card2:#1c2541;--line:#2a3456;--tx:#e6e9f2;--mut:#9aa3c4;--acc:#22e1ff;--acc2:#9b5cff;--ok:#3ddc97;--warn:#ffc94a}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tx);background:var(--bg)}
+main{max-width:820px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:28px;margin:0 0 6px}h2{font-size:21px;margin:40px 0 10px}h3{font-size:17px;margin:22px 0 6px}
+a{color:#7cc4ff}p{margin:8px 0}.mut{color:var(--mut);font-size:14px}
+.tabs{display:flex;gap:8px;margin:22px 0 6px}
+.tabs button{font:inherit;font-weight:700;padding:9px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);cursor:pointer}
+.tabs button.on{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#0a0e1a;border-color:transparent}
+.step{display:grid;grid-template-columns:44px 1fr;gap:14px;margin:26px 0}
+.num{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:20px;background:var(--card2);color:var(--acc)}
+.btn{display:inline-block;padding:11px 20px;border-radius:11px;font-weight:700;text-decoration:none;color:#0a0e1a;background:linear-gradient(90deg,var(--acc),var(--acc2));margin:8px 0}
+pre{background:var(--card);border:1px solid var(--line);padding:12px 14px;border-radius:10px;white-space:pre-wrap;word-break:break-all;font-size:14px;margin:8px 0}
+.copy{font:inherit;font-size:14px;font-weight:700;background:var(--card2);color:var(--tx);border:1px solid var(--line);border-radius:9px;padding:6px 14px;cursor:pointer}
+figure{margin:14px 0}figure svg{width:100%;max-width:560px;height:auto;display:block;border-radius:12px}
+figcaption{color:var(--mut);font-size:13px;margin-top:6px}
+.fix{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 16px;margin:10px 0}
+.fix summary{cursor:pointer;font-weight:700;padding:10px 0}
+.os-win .mac,.os-mac .win{display:none}
+code{word-break:break-all}ul,ol{padding-left:22px}li{margin:5px 0}
+</style></head>
+<body class="os-win"><main>
+<h1>📺 Помічник «Дивлюсь»: встановлення</h1>
+<p>Помічник — маленька безкоштовна програма для комп’ютера. Через неї «Дивлюсь» відкриває фільми, YouTube і твої відео на телевізорах Samsung, з Android TV / Google TV (Sony, Philips, Xiaomi, TCL, Hisense), Chromecast, Roku і DLNA. Для LG він не обов’язковий. Працює лише в домашній мережі й нічого не надсилає в інтернет.</p>
+<div class="tabs"><button data-os="win">Windows</button><button data-os="mac">Mac</button></div>
+
+<h2>Три кроки</h2>
+
+<div class="step"><div class="num">1</div><div>
+<h3>Завантаж Помічника</h3>
+<div class="win">
+<a class="btn" href="Dyvlius-Helper-Setup.exe">⬇ Завантажити для Windows</a>
+<p>Якщо Chrome напише, що файл «зазвичай не завантажується», натисни стрілку біля файлу → <b>«Зберегти»</b> (Keep). Програма нова і ще не має «репутації» в Google, з файлом усе гаразд.</p>
+</div>
+<div class="mac">
+<p>Відкрий програму <b>«Термінал»</b>: Cmd + Пробіл → набери «Термінал» → Enter. Скопіюй рядок нижче, встав у Термінал і натисни Enter:</p>
+<pre id="cmd">curl -fsSL https://accmusic.github.io/dyvlius-site/helper/install-mac.sh | bash</pre>
+<button class="copy" data-copy="cmd">📋 Скопіювати рядок</button>
+<p class="mut">Так немає жодних попереджень macOS: рядок сам бере офіційний Node.js з nodejs.org (з перевіркою контрольної суми) і два файли Помічника звідси. <a href="install-mac.sh">Подивитись, що робить скрипт</a>.</p>
+</div>
+</div></div>
+
+<div class="step"><div class="num">2</div><div>
+<div class="win">
+<h3>Пропусти попередження Windows</h3>
+<p>Запусти завантажений файл. Windows може показати синє вікно <b>«Windows захистила ваш ПК»</b>: натисни <b>«Докладніше»</b>, потім <b>«Виконати однаково»</b>.</p>
+<figure>
+<svg viewBox="0 0 560 300" role="img" aria-label="Синє вікно SmartScreen: спершу посилання «Докладніше», потім кнопка «Виконати однаково»">
+<rect width="560" height="300" fill="#1f5fa8"/>
+<text x="32" y="58" fill="#fff" font-size="24" font-family="Segoe UI,system-ui,sans-serif" font-weight="600">Windows захистила ваш ПК</text>
+<text x="32" y="96" fill="#dfe9f7" font-size="14" font-family="Segoe UI,system-ui,sans-serif">Фільтр SmartScreen запобіг запуску невідомої програми.</text>
+<rect x="28" y="112" width="104" height="28" rx="4" fill="none" stroke="#ffc94a" stroke-width="3"/>
+<text x="36" y="131" fill="#fff" font-size="14" text-decoration="underline" font-family="Segoe UI,system-ui,sans-serif">Докладніше</text>
+<text x="148" y="131" fill="#ffc94a" font-size="15" font-weight="700" font-family="system-ui,sans-serif">← 1</text>
+<text x="32" y="172" fill="#dfe9f7" font-size="13" font-family="Segoe UI,system-ui,sans-serif">Програма: Dyvlius-Helper-Setup.exe</text>
+<rect x="250" y="236" width="140" height="36" fill="none" stroke="#ffc94a" stroke-width="3"/>
+<rect x="254" y="240" width="132" height="28" fill="#2d6fbf" stroke="#fff"/>
+<text x="320" y="259" fill="#fff" font-size="13" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif">Виконати однаково</text>
+<rect x="404" y="240" width="132" height="28" fill="#2d6fbf" stroke="#fff"/>
+<text x="470" y="259" fill="#fff" font-size="13" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif">Не виконувати</text>
+<text x="200" y="259" fill="#ffc94a" font-size="15" font-weight="700" font-family="system-ui,sans-serif">2 →</text>
+</svg>
+<figcaption>Кнопка «Виконати однаково» з’являється лише після «Докладніше». Схема, вигляд вікна може трохи відрізнятись.</figcaption>
+</figure>
+<p>Далі «Далі» → «Готово». Права адміністратора не потрібні, Помічник сам запускатиметься разом з Windows.</p>
+<p>Якщо Windows спитає, чи дозволити <b>Node.js</b> доступ до мережі, постав галочку <b>«Приватні мережі»</b> і натисни <b>«Дозволити»</b>. Без цього телевізор не зможе взяти відео з комп’ютера.</p>
+<figure>
+<svg viewBox="0 0 560 230" role="img" aria-label="Вікно брандмауера Windows: галочка «Приватні мережі» і кнопка «Дозволити доступ»">
+<rect width="560" height="230" rx="10" fill="#f3f3f3"/>
+<rect width="560" height="40" rx="10" fill="#e6e6e6"/><rect y="30" width="560" height="10" fill="#e6e6e6"/>
+<text x="20" y="26" fill="#222" font-size="14" font-family="Segoe UI,system-ui,sans-serif">Безпека Windows</text>
+<text x="20" y="72" fill="#222" font-size="16" font-weight="600" font-family="Segoe UI,system-ui,sans-serif">Брандмауер заблокував деякі функції Node.js</text>
+<rect x="20" y="96" width="16" height="16" rx="2" fill="#0067c0"/><path d="M23 104l4 4 7-8" stroke="#fff" stroke-width="2.4" fill="none"/>
+<text x="46" y="109" fill="#222" font-size="14" font-family="Segoe UI,system-ui,sans-serif">Приватні мережі (вдома)</text>
+<rect x="14" y="90" width="220" height="28" rx="4" fill="none" stroke="#e0a100" stroke-width="3"/>
+<rect x="20" y="128" width="16" height="16" rx="2" fill="#fff" stroke="#666"/>
+<text x="46" y="141" fill="#555" font-size="14" font-family="Segoe UI,system-ui,sans-serif">Загальнодоступні мережі</text>
+<rect x="300" y="180" width="130" height="32" rx="4" fill="#0067c0"/>
+<rect x="296" y="176" width="138" height="40" rx="6" fill="none" stroke="#e0a100" stroke-width="3"/>
+<text x="365" y="201" fill="#fff" font-size="13" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif">Дозволити доступ</text>
+<rect x="440" y="180" width="100" height="32" rx="4" fill="#e1e1e1"/>
+<text x="490" y="201" fill="#222" font-size="13" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif">Скасувати</text>
+</svg>
+<figcaption>Схема вікна брандмауера.</figcaption>
+</figure>
+</div>
+<div class="mac">
+<h3>Дочекайся «✅ Помічник працює»</h3>
+<p>Термінал напише <b>«✅ Помічник працює»</b>, і його можна закрити. Помічник сам запускатиметься, коли входиш у систему.</p>
+<p>Коли «Дивлюсь» уперше шукатиме телевізор, Mac може спитати, чи дозволити <b>node</b> <b>шукати пристрої в локальній мережі</b>. Натисни <b>«Дозволити»</b>.</p>
+<figure>
+<svg viewBox="0 0 560 220" role="img" aria-label="Запит macOS: node хоче знайти пристрої в локальній мережі, кнопка «Дозволити»">
+<rect width="560" height="220" rx="14" fill="#ececec"/>
+<circle cx="280" cy="46" r="22" fill="#8fbf4a"/><text x="280" y="53" fill="#fff" font-size="18" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">n</text>
+<text x="280" y="98" fill="#222" font-size="15" font-weight="700" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif">Дозволити «node» знаходити пристрої</text>
+<text x="280" y="118" fill="#222" font-size="15" font-weight="700" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif">у локальній мережі?</text>
+<rect x="40" y="160" width="230" height="34" rx="8" fill="#d6d6d6"/>
+<text x="155" y="182" fill="#222" font-size="14" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif">Не дозволяти</text>
+<rect x="290" y="160" width="230" height="34" rx="8" fill="#0a84ff"/>
+<rect x="286" y="156" width="238" height="42" rx="10" fill="none" stroke="#e0a100" stroke-width="3"/>
+<text x="405" y="182" fill="#fff" font-size="14" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif">Дозволити</text>
+</svg>
+<figcaption>Схема запиту macOS. Якщо випадково натиснув «Не дозволяти», дивись розділ нижче.</figcaption>
+</figure>
+</div>
+</div></div>
+
+<div class="step"><div class="num">3</div><div>
+<h3>Знайди телевізор</h3>
+<p>Увімкни телевізор. Він має бути в <b>тій самій мережі Wi-Fi</b>, що й комп’ютер (або підключений кабелем до того самого роутера).</p>
+<p>У Chrome відкрий «Дивлюсь» → ⚙ <b>Налаштування</b> → <b>Телевізор</b> → <b>«Знайти телевізори»</b> → <b>«Вибрати»</b> біля свого.</p>
+<figure>
+<svg viewBox="0 0 560 210" role="img" aria-label="Налаштування «Дивлюсь»: кнопка «Знайти телевізори» і список із кнопкою «Вибрати»">
+<rect width="560" height="210" rx="12" fill="#0f1528" stroke="#263052"/>
+<text x="20" y="34" fill="#fff" font-size="16" font-weight="700" font-family="system-ui,sans-serif">📺 Телевізор</text>
+<text x="20" y="58" fill="#3ddc97" font-size="13" font-family="system-ui,sans-serif">✅ Помічник «Дивлюсь» на ПК працює</text>
+<rect x="20" y="72" width="180" height="34" rx="9" fill="#22e1ff"/>
+<rect x="16" y="68" width="188" height="42" rx="11" fill="none" stroke="#ffc94a" stroke-width="3"/>
+<text x="110" y="94" fill="#0a0e1a" font-size="13" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">🔎 Знайти телевізори</text>
+<rect x="20" y="124" width="520" height="62" rx="10" fill="#161d33"/>
+<text x="36" y="150" fill="#fff" font-size="14" font-weight="700" font-family="system-ui,sans-serif">📺 Вітальня · Google TV</text>
+<text x="36" y="170" fill="#8b95b8" font-size="12" font-family="system-ui,sans-serif">Google · 192.168.0.31 · вміє: відео з ПК, YouTube, застосунки</text>
+<rect x="440" y="138" width="86" height="32" rx="8" fill="#1c2541" stroke="#2a3456"/>
+<rect x="436" y="134" width="94" height="40" rx="10" fill="none" stroke="#ffc94a" stroke-width="3"/>
+<text x="483" y="159" fill="#fff" font-size="13" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">Вибрати</text>
+</svg>
+<figcaption>Samsung при першому підключенні покаже на екрані запит: натисни пультом «Дозволити».</figcaption>
+</figure>
+<p>Готово: кнопка 📺 у «Дивлюсь» відкриватиме фільм на телевізорі, а YouTube можна відправити правим кліком → «Відкрити на телевізорі».</p>
+</div></div>
+
+<h2>Якщо телевізор не знаходиться</h2>
+
+<details class="fix" open><summary>1. Перевір, що Помічник працює</summary>
+<p>Відкрий у Chrome <code>http://127.0.0.1:47800/dyvlius/ping</code>. Має з’явитися рядок з <code>"app":"dyvlius-tv"</code>.</p>
+<ul class="win"><li>Сторінка не відкривається — перезавантаж комп’ютер або запусти Dyvlius-Helper-Setup.exe ще раз.</li></ul>
+<ul class="mac"><li>Сторінка не відкривається — встав у Термінал рядок з кроку 1 ще раз.</li></ul>
+</details>
+
+<details class="fix"><summary>2. Одна мережа, без «гостьової» і без VPN</summary>
+<ul>
+<li>Комп’ютер і телевізор підключені до одного роутера. Гостьова мережа Wi-Fi зазвичай не бачить інших пристроїв.</li>
+<li>Вимкни VPN на комп’ютері на час пошуку.</li>
+<li>Якщо в роутері є «ізоляція клієнтів» (AP isolation), її треба вимкнути.</li>
+<li>Роутер з двома мережами 2,4 і 5 ГГц під різними назвами — краще, щоб обидва пристрої були в одній.</li>
+</ul>
+</details>
+
+<details class="fix win"><summary>3. Брандмауер Windows</summary>
+<ul>
+<li>Пуск → «Брандмауер Windows» → «Дозволити взаємодію з програмою…» → знайди <b>Node.js</b> і постав галочку <b>«Приватна»</b>.</li>
+<li>Параметри → Мережа та Інтернет → твоя мережа → тип профілю <b>«Приватна»</b>. У «Загальнодоступній» Windows ховає комп’ютер від інших пристроїв.</li>
+<li>Сторонній антивірус (ESET, Kaspersky, Avast) теж може блокувати: дозволь у ньому node.exe для домашньої мережі.</li>
+</ul>
+</details>
+
+<details class="fix mac"><summary>3. Доступ до локальної мережі на Mac</summary>
+<p>Системні параметри → Приватність і безпека → <b>Локальна мережа</b> → увімкни перемикач біля <b>node</b>. Потім знову «Знайти телевізори».</p>
+</details>
+
+<details class="fix"><summary>4. Налаштування на телевізорі</summary>
+<ul>
+<li><b>Samsung:</b> Налаштування → Загальні → Диспетчер зовнішніх пристроїв → Диспетчер підключення пристроїв → <b>Сповіщення про доступ</b> увімкнено. Якщо колись натиснув «Заборонити», видали комп’ютер зі «Списку пристроїв» там само.</li>
+<li><b>LG:</b> Налаштування → Загальні → Пристрої → <b>LG Connect Apps</b> (або «Увімкнення ТБ з мобільного») увімкнено.</li>
+<li><b>Android TV / Google TV:</b> вбудований Chromecast має бути увімкнений (Налаштування → Система → Google Cast).</li>
+<li><b>Roku:</b> Settings → System → Advanced system settings → <b>Control by mobile apps</b> → Network access: Default.</li>
+<li>Телевізор має бути саме увімкнений, не в режимі сну.</li>
+</ul>
+</details>
+
+<details class="fix"><summary>5. Усе одно не виходить</summary>
+<p>У «Дивлюсь» → ⚙ → «Щось не так?» → <b>«Зберегти звіт про помилку»</b> і надішли файл на <a href="mailto:accmusic.support@gmail.com">accmusic.support@gmail.com</a>. Напиши модель телевізора.</p>
+</details>
+
+<h2>Видалення</h2>
+<p class="win">Параметри → Програми → «Помічник «Дивлюсь»» → Видалити.</p>
+<pre class="mac">bash "$HOME/Library/Application Support/Dyvlius Helper/uninstall.sh"</pre>
+<p class="mut"><a href="../">Дивлюсь</a> · <a href="../privacy.html">Політика конфіденційності</a></p>
+</main>
+<script>
+(function(){
+  var b=document.body, auto=true;
+  function set(os){b.className='os-'+os;document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x.dataset.os===os)});}
+  if(auto){var m=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent);set(m?'mac':'win');}else set(b.className.slice(3));
+  document.querySelectorAll('.tabs button').forEach(function(x){x.onclick=function(){set(x.dataset.os)}});
+  document.querySelectorAll('[data-copy]').forEach(function(x){x.onclick=function(){navigator.clipboard.writeText(document.getElementById(x.dataset.copy).textContent).then(function(){x.textContent='✓ Скопійовано'})}});
+})();
+</script>
+</body></html>
