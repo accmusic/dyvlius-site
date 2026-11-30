@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Помічник Дивлюсь для Mac</title>
+<style>:root{--bg:#0a0e1a;--tx:#e6e9f2;--card:#161d33;--acc:#22e1ff}body{font:16px/1.6 system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 16px;color:var(--tx);background:var(--bg)}h1,h2{color:#fff}a{color:#7cc4ff}pre{background:var(--card);padding:14px;border-radius:10px;white-space:pre-wrap;word-break:break-all;font-size:14px}button{font:inherit;background:var(--acc);color:#0a0e1a;border:0;border-radius:9px;padding:8px 16px;font-weight:700;cursor:pointer}li{margin:6px 0}</style></head>
+<body>
+<h1>📺 Помічник «Дивлюсь» для Mac</h1>
+<p>Маленька програма у фоні: через неї розширення «Дивлюсь» відкриває фільми, YouTube і відео з цього Mac на телевізорах Samsung, LG, Chromecast / Google TV, Roku і телевізорах з DLNA. Працює лише в домашній мережі, нічого не надсилає в інтернет, права адміністратора не потрібні.</p>
+<h2>Встановлення (1 хвилина)</h2>
+<ol>
+<li>Відкрий програму <b>«Термінал»</b> (Cmd + Пробіл → набери «Термінал» → Enter).</li>
+<li>Скопіюй рядок нижче, встав у Термінал і натисни Enter:
+<pre id="cmd">curl -fsSL https://accmusic.github.io/dyvlius-site/helper/install-mac.sh | bash</pre>
+<button onclick="navigator.clipboard.writeText(document.getElementById('cmd').textContent).then(()=>this.textContent='✓ Скопійовано')">📋 Скопіювати</button></li>
+<li>Коли побачиш «✅ Помічник працює», повернись у Chrome: «Дивлюсь» → ⚙ → Телевізор → <b>«Знайти телевізори»</b>.</li>
+<li>Якщо Mac спитає, чи дозволити <b>пошук пристроїв у локальній мережі</b> — натисни «Дозволити». Якщо телевізор не знаходиться: Системні параметри → Приватність і безпека → Локальна мережа → увімкни <b>node</b>.</li>
+</ol>
+<p>Що робить цей рядок: завантажує офіційний Node.js з nodejs.org (з перевіркою контрольної суми) і два файли Помічника звідси, кладе їх у <code>~/Library/Application Support/Dyvlius Helper</code> і додає автозапуск при вході в систему. <a href="install-mac.sh">Переглянути скрипт</a>.</p>
+<p>Інший спосіб: <a href="dyvlius-helper-mac.zip">завантажити архів</a>, розпакувати й у Терміналі виконати <code>bash ~/Downloads/dyvlius-helper-mac/install.sh</code>.</p>
+<h2>Видалення</h2>
+<pre>bash "$HOME/Library/Application Support/Dyvlius Helper/uninstall.sh"</pre>
+<p><a href="../privacy.html">Політика конфіденційності</a></p>
+</body></html>
