@@ -3,7 +3,7 @@
 <style>body{font:15px/1.6 system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;color:#e6e9f2;background:#0a0e1a}h1,h2{color:#fff}h2{margin-top:28px}a{color:#7cc4ff}code{background:#1c2541;padding:1px 5px;border-radius:5px}hr{border:0;border-top:1px solid #263052;margin:40px 0}</style></head>
 <body>
 <h1>Політика конфіденційності «Дивлюсь»</h1>
-<p>Оновлено: 30 листопада 2026.</p>
+<p>Оновлено: 6 грудня 2026.</p>
 <p>«Дивлюсь» — розширення Chrome, яке веде твою особисту історію фільмів і серіалів, нагадує про нові серії, показує, де їх легально подивитись, і відкриває їх на телевізорі. Ми не маємо власних серверів: усе, що збирає розширення, лишається у твоєму браузері.</p>
 
 <h2>Що збирається</h2>
@@ -13,7 +13,7 @@
 <li><b>Історія браузера</b> (можна вимкнути). Один раз після встановлення (і коли ти сам натиснеш «Знайти фільми в історії браузера») розширення переглядає історію Chrome за 90 днів і залишає лише сторінки фільмів і серіалів. Решта записів одразу відкидається і ніде не зберігається.</li>
 <li><b>Твої дії в розширенні:</b> статуси, оцінки, позначені серії, підбірки, налаштування, ключ TMDB, вибраний телевізор.</li>
 </ul>
-<p>Розширення <b>не читає</b> паролі, cookies, платіжні дані, листування й вміст сторінок, крім перелічених вище. Немає аналітики, реклами й відстеження.</p>
+<p>Розширення <b>не читає</b> паролі, cookies, платіжні дані, листування й вміст сторінок, крім перелічених вище. Немає реклами й відстеження. Єдина статистика — анонімний лічильник установок (див. нижче).</p>
 
 <h2>Де це зберігається</h2>
 <p>Локально у твоєму браузері (<code>chrome.storage.local</code>). Компактна копія бібліотеки (статуси, оцінки й позначені серії, без адрес сторінок) синхронізується між твоїми комп’ютерами через твій акаунт Chrome (<code>chrome.storage.sync</code>), якщо в Chrome увімкнена синхронізація. Ні ми, ні будь-хто інший доступу до цих даних не має.</p>
@@ -23,12 +23,13 @@
 <li><b>TMDB (themoviedb.org):</b> назви фільмів і серіалів для пошуку постерів, описів і дат виходу серій. <a href="https://www.themoviedb.org/privacy-policy" target="_blank" rel="noopener">Політика TMDB</a>.</li>
 <li><b>JustWatch (apis.justwatch.com), Takflix, Apple TV:</b> назва фільму, щоб показати, на якому легальному сервісі він є.</li>
 <li><b>Твій телевізор</b> (лише якщо ти сам вибрав його в налаштуваннях): посилання на фільм, відео YouTube або файл, який ти відправляєш. Телевізор LG розширення під’єднує напряму в домашній мережі. Інші телевізори (Samsung, Chromecast / Google TV, Roku, DLNA) — через необов’язкову програму «Помічник Дивлюсь» на твоєму комп’ютері: вона працює лише в домашній мережі, приймає команди тільки від розширення на цьому ж комп’ютері, віддає телевізору вибраний тобою відеофайл і нічого не надсилає в інтернет, крім запиту до YouTube, коли ти сам відправляєш відео YouTube на Chromecast / Google TV.</li>
+<li><b>Анонімний лічильник установок (abacus.jasoncameron.dev)</b>: раз на добу розширення надсилає запит «+1» до лічильників «скільки установок активні сьогодні / цього тижня» і «скільки на версії X». Запит не містить ID, назв, історії, налаштувань чи інших даних про тебе (як і будь-який запит в інтернеті, сервіс бачить IP-адресу, але ми її не отримуємо). Вимикається в Налаштуваннях («Анонімна статистика»).</li>
 </ul>
 <p>Дані не продаються, не передаються рекламним мережам і не використовуються для кредитних оцінок чи будь-чого, не пов’язаного з роботою розширення.</p>
 
 <h2>Як керувати даними</h2>
 <ul>
-<li>Налаштування → «Автоматична історія», «Історія з акаунтів», «Історія браузера» вимикають збір.</li>
+<li>Налаштування → «Автоматична історія», «Історія з акаунтів», «Історія браузера» вимикають збір; «Анонімна статистика» вимикає лічильник установок.</li>
 <li>Налаштування → «Експорт» зберігає все у файл; «Стерти все» видаляє всі дані розширення. Видалення розширення теж видаляє всі його дані.</li>
 </ul>
 
@@ -37,7 +38,7 @@
 
 <hr>
 <h1>Dyvlius — Privacy Policy</h1>
-<p>Updated: November 30, 2026.</p>
+<p>Updated: December 6, 2026.</p>
 <p>Dyvlius is a Chrome extension that keeps your personal movie and TV history, reminds you about new episodes, shows where to watch them legally and opens them on your TV. We run no servers: everything the extension collects stays in your browser.</p>
 <h2>What is collected</h2>
 <ul>
@@ -46,7 +47,7 @@
 <li><b>Browser history</b> (optional): once after install (or when you press "Find films in browser history"), the last 90 days of Chrome history are scanned and only film/series pages are kept; all other entries are discarded immediately.</li>
 <li><b>Your actions in the extension:</b> statuses, ratings, watched episodes, collections, settings, TMDB key, chosen TV.</li>
 </ul>
-<p>No passwords, cookies, payment data, messages or other page content are read. No analytics, ads or tracking.</p>
+<p>No passwords, cookies, payment data, messages or other page content are read. No ads or tracking. The only statistics is an anonymous install counter (see below).</p>
 <h2>Where it is stored</h2>
 <p>Locally in your browser (<code>chrome.storage.local</code>). A compact copy of your library (statuses, ratings, watched episodes, no page URLs) syncs between your computers via your Chrome account (<code>chrome.storage.sync</code>) if Chrome sync is on.</p>
 <h2>What is shared</h2>
@@ -54,10 +55,11 @@
 <li><b>TMDB:</b> movie/series titles to get posters, descriptions and episode air dates.</li>
 <li><b>JustWatch, Takflix, Apple TV:</b> a title, to show which legal service has it.</li>
 <li><b>Your TV</b> (only if you chose one): the link, YouTube video or file you send. LG TVs are connected directly on your home network; other TVs (Samsung, Chromecast / Google TV, Roku, DLNA) through the optional "Dyvlius Helper" app on your computer, which works only on your home network, accepts commands only from the extension on the same computer, serves the video file you chose to your TV, and sends nothing to the internet except a request to YouTube when you send a YouTube video to a Chromecast / Google TV.</li>
+<li><b>Anonymous install counter (abacus.jasoncameron.dev):</b> once a day the extension sends a "+1" request to counters of how many installs are active today / this week and on version X. The request contains no ID, titles, history, settings or any other data about you (like any web request, the service sees an IP address, which we never receive). Can be turned off in Settings ("Anonymous statistics").</li>
 </ul>
 <p>Data is never sold, shared with ad networks, or used for creditworthiness or any purpose unrelated to the extension.</p>
 <h2>Control</h2>
-<p>Settings let you turn off each kind of collection, export everything to a file or wipe all data. Removing the extension removes all its data.</p>
+<p>Settings let you turn off each kind of collection and the install counter, export everything to a file or wipe all data. Removing the extension removes all its data.</p>
 <h2>Contact</h2>
 <p><a href="mailto:accmusic.support@gmail.com">accmusic.support@gmail.com</a></p>
 </body></html>
