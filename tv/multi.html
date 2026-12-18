@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="origin">
+<title>Дивлюсь · мультиперегляд</title>
+<style>
+  :root { --bg: #07090d; --line: #1d2330; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: #ddd; font: 14px system-ui, sans-serif; }
+  body { display: flex; flex-direction: column; }
+  header { display: flex; gap: 10px; align-items: center; padding: 6px 12px; border-bottom: 1px solid var(--line); }
+  header b { font-weight: 600; } header .sp { flex: 1; }
+  button { background: #151a24; color: #ddd; border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; cursor: pointer; font: inherit; }
+  button:hover { border-color: #3a4560; }
+  main { flex: 1; display: grid; gap: 4px; padding: 4px; min-height: 0; }
+  main.n1 { grid-template: 1fr / 1fr; }
+  main.n2 { grid-template: 1fr / 1fr 1fr; }
+  main.n3 { grid-template: 1fr 1fr / 2fr 1fr; } main.n3 section:first-child { grid-row: span 2; }
+  main.n4 { grid-template: 1fr 1fr / 1fr 1fr; }
+  section { position: relative; background: #000; border-radius: 6px; overflow: hidden; min-height: 0; }
+  iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .bar { position: absolute; top: 0; left: 0; right: 0; display: flex; gap: 6px; align-items: center; padding: 4px 8px; background: linear-gradient(#000c, #0000); opacity: 0; transition: opacity .2s; }
+  section:hover .bar { opacity: 1; }
+  .bar span { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .empty { display: grid; place-items: center; color: #888; }
+</style>
+</head>
+<body>
+<header><b>📺 Дивлюсь · мультиперегляд</b><span class="sp"></span><button id="full" title="На весь екран">⤢</button></header>
+<main id="g"></main>
+<script src="multi.js"></script>
+</body>
+</html>
