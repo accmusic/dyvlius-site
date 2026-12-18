@@ -1,7 +1,8 @@
 // Обгортка плеєра Twitch для «Дивлюсь».
 // Twitch пускає свій плеєр лише на звичайні https-сайти (параметр parent), тому розширення
 // вставляє цю сторінку, а вона вже показує офіційний плеєр Twitch з усім, що в ньому є (і рекламою теж).
-// Керування з батьківської сторінки через postMessage: {dy:'mute', v:true|false}, {dy:'vol', v:0..1}.
+// Керування з батьківської сторінки через postMessage: {dy:'mute', v:true|false}, {dy:'vol', v:0..1},
+// {dy:'play'}, {dy:'pause'}, {dy:'quality', v:'720p60'}. Стан плеєра надсилається назад як {dy:'tw', ev:'state', ...}.
 // Назад батьківській сторінці: {dy:'tw', ev:'ready'|'playing'|'offline'|'online'|'pause'|'error'}.
 (function () {
   const q = new URLSearchParams(location.search);
@@ -25,6 +26,20 @@
   p.addEventListener(E.OFFLINE, () => tell('offline'));
   p.addEventListener(E.ONLINE, () => tell('online'));
 
+  // стан для наших кнопок: пауза, звук, якість (раз на 1,5 с і після кожної події)
+  let last = '';
+  function state(force) {
+    try {
+      const q = (p.getQualities() || []).map((x) => ({ id: x.group || x.name, name: x.name || x.group })).filter((x) => x.id);
+      const st = { paused: p.isPaused(), muted: p.getMuted(), volume: p.getVolume(), quality: p.getQuality(), qualities: q };
+      const k = JSON.stringify(st);
+      if (force || k !== last) { last = k; tell('state', st); }
+    } catch (e) {}
+  }
+  setInterval(state, 1500);
+  [E.READY, E.PLAYING, E.PLAY, E.PAUSE].forEach((ev) => p.addEventListener(ev, () => setTimeout(() => state(true), 300)));
+  if (E.PLAYBACK_BLOCKED) p.addEventListener(E.PLAYBACK_BLOCKED, () => tell('blocked'));
+
   addEventListener('message', (e) => {
     const d = e.data; if (!d || typeof d !== 'object') return;
     try {
@@ -32,6 +47,9 @@
       if (d.dy === 'vol') p.setVolume(Math.max(0, Math.min(1, +d.v || 0)));
       if (d.dy === 'play') p.play();
       if (d.dy === 'pause') p.pause();
+      if (d.dy === 'quality' && d.v) p.setQuality(String(d.v));
+      if (d.dy === 'state') state(true);
+      setTimeout(() => state(true), 250);
     } catch (err) { tell('error', { why: String(err) }); }
   });
 })();
