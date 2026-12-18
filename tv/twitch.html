@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="origin">
+<title>Дивлюсь · Twitch</title>
+<style>
+  html, body, #p { margin: 0; width: 100%; height: 100%; background: #000; overflow: hidden; }
+  #p iframe { width: 100%; height: 100%; border: 0; display: block; }
+  #msg { position: absolute; inset: 0; display: none; place-items: center; color: #bbb; font: 15px system-ui, sans-serif; text-align: center; padding: 20px; }
+</style>
+</head>
+<body>
+<div id="p"></div>
+<div id="msg"></div>
+<script src="https://player.twitch.tv/js/embed/v1.js"></script>
+<script src="twitch.js"></script>
+</body>
+</html>
