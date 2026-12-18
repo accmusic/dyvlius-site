@@ -17,6 +17,8 @@
 
   const opt = { width: '100%', height: '100%', parent: [location.hostname], autoplay: true, muted };
   if (video) opt.video = video; else opt.channel = channel;
+  // controls=false: штатний параметр плеєра Twitch, ховає їхні кнопки й плашку з назвою (керуємо своїми кнопками)
+  if (q.get('controls') === 'false') opt.controls = false;
   const p = new Twitch.Player('p', opt);
   const E = Twitch.Player;
   p.addEventListener(E.READY, () => tell('ready'));
