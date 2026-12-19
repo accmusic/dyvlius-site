@@ -54,7 +54,8 @@
       if (d.dy === 'quality' && d.v) p.setQuality(String(d.v));
       if (d.dy === 'state') state(true);
       // «Догнати ефір»: перезапуск каналу ставить плеєр на живий край
-      if (d.dy === 'live') { const c = p.getChannel && p.getChannel(); if (c) p.setChannel(c); }
+      // живий потік після паузи Twitch продовжує з живого краю
+      if (d.dy === 'live') { p.pause(); setTimeout(() => { try { p.play(); } catch (e) {} }, 400); }
       setTimeout(() => state(true), 250);
     } catch (err) { tell('error', { why: String(err) }); }
   });
