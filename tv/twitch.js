@@ -33,7 +33,9 @@
   function state(force) {
     try {
       const q = (p.getQualities() || []).map((x) => ({ id: x.group || x.name, name: x.name || x.group })).filter((x) => x.id);
-      const st = { paused: p.isPaused(), muted: p.getMuted(), volume: p.getVolume(), quality: p.getQuality(), qualities: q };
+      // реальна затримка до стрімера (секунди), якщо плеєр її віддає
+      let lat = null; try { const ps = p.getPlaybackStats && p.getPlaybackStats(); if (ps && ps.hlsLatencyBroadcaster != null) lat = Math.round(+ps.hlsLatencyBroadcaster * 10) / 10; } catch (e) {}
+      const st = { paused: p.isPaused(), muted: p.getMuted(), volume: p.getVolume(), quality: p.getQuality(), qualities: q, lat };
       const k = JSON.stringify(st);
       if (force || k !== last) { last = k; tell('state', st); }
     } catch (e) {}
@@ -51,6 +53,8 @@
       if (d.dy === 'pause') p.pause();
       if (d.dy === 'quality' && d.v) p.setQuality(String(d.v));
       if (d.dy === 'state') state(true);
+      // «Догнати ефір»: перезапуск каналу ставить плеєр на живий край
+      if (d.dy === 'live') { const c = p.getChannel && p.getChannel(); if (c) p.setChannel(c); }
       setTimeout(() => state(true), 250);
     } catch (err) { tell('error', { why: String(err) }); }
   });
